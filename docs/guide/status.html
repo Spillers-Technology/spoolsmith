@@ -38,6 +38,7 @@
         <li><strong>Re-running is safe.</strong> Matching queues and ports are reused rather than duplicated, conflicts stop the operation, and shared ports and drivers are kept on removal.</li>
         <li><strong>SpoolSmith downloads nothing itself.</strong> Drivers come from a printer file, from what's already registered, from a vendor archive you staged yourself, or from Windows' own driver search during IPP setup. Windows does that search, not SpoolSmith.</li>
         <li><strong>No credentials, no remote control.</strong> It reads what a printer reports over SNMP, HTTP, PJL and IPP. It never asks for passwords, runs arbitrary commands, or does anything on a schedule.</li>
+        <li><strong>Windows build checks.</strong> From v1.6.2, CI reports the compiler and Windows dependency versions, checks reachable Go vulnerabilities, lists runner queues and tests plans with synthetic fixtures. These checks do not test a physical printer.</li>
         <li><strong>Its own binaries are signed.</strong> Releases are Authenticode-signed, and the release pipeline refuses to publish anything it couldn't sign. SpoolSmith holds itself to the same standard it holds driver payloads to.</li>
       </ul>
 

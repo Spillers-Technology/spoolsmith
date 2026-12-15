@@ -16,13 +16,28 @@ jobs:
       - uses: actions/checkout@v4
       - uses: actions/setup-go@v5
         with:
-          go-version: "1.24.x"
+          go-version: "1.27.5"
       - name: Build
         run: go build ./...
       - name: Vet
         run: go vet ./...
       - name: Test
         run: go test ./... -v
+      - name: Verify the Windows dependency tree and read-only CLI
+        if: runner.os == 'Windows'
+        shell: pwsh
+        run: |
+          go mod tidy -diff
+          if ($LASTEXITCODE) { exit $LASTEXITCODE }
+          go run golang.org/x/vuln/cmd/govulncheck@v1.11.0 ./...
+          if ($LASTEXITCODE) { exit $LASTEXITCODE }
+          go build -trimpath -ldflags "-s -w" -o spoolsmith.exe ./cmd/spoolsmith
+          if ($LASTEXITCODE) { exit $LASTEXITCODE }
+          go version -m spoolsmith.exe
+          if ($LASTEXITCODE) { exit $LASTEXITCODE }
+          .\spoolsmith.exe printers --json | Out-Null
+          if ($LASTEXITCODE) { exit $LASTEXITCODE }
+          go test ./cmd/spoolsmith -run 'TestPrintersListsQueuesAndWhyOneCannotBeCopied|TestApplyWithoutConfirmationRunsNothing|TestHumanAddAndConfigureUseConcisePlans' -count=1 -v
       - uses: actions/setup-dotnet@v4
         if: runner.os == 'Windows'
         with:
@@ -42,7 +57,7 @@ jobs:
       - uses: actions/checkout@v4
       - uses: actions/setup-go@v5
         with:
-          go-version: "1.24.x"
+          go-version: "1.27.5"
       - name: Install msitools (wixl)
         run: sudo apt-get update && sudo apt-get install -y --no-install-recommends wixl msitools
       - name: Build development payload

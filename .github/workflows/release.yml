@@ -41,7 +41,7 @@ jobs:
           ref: ${{ inputs.tag || github.event.release.tag_name }}
       - uses: actions/setup-go@v5
         with:
-          go-version: "1.24.x"
+          go-version: "1.27.5"
 
       # Fails before anything is built rather than part-way through, and refuses
       # to fall back to an unsigned release if signing is misconfigured.
@@ -76,6 +76,14 @@ jobs:
       - name: Build binaries
         shell: pwsh
         run: ./scripts/build-release.ps1 -Tag ${{ steps.meta.outputs.tag }} -Stage build
+
+      - name: Record release compiler and module versions
+        shell: pwsh
+        run: |
+          foreach ($exe in 'dist/spoolsmith.exe', 'dist/spoolsmith-gui.exe') {
+            go version -m $exe
+            if ($LASTEXITCODE) { exit $LASTEXITCODE }
+          }
 
       - name: Sign and verify binaries
         uses: ./.github/actions/sign-release
@@ -161,7 +169,11 @@ jobs:
               `SpoolSmith-${tag}-x64.msi.sha256`,
             ];
 
-            const release = (await github.rest.repos.getReleaseByTag({ owner, repo, tag })).data;
+            // The signed assets can be checked on a draft before publication.
+            const release = context.payload.release ??
+              (await github.paginate(github.rest.repos.listReleases, { owner, repo }))
+                .find((entry) => entry.tag_name === tag);
+            if (!release) throw new Error(`Missing release for ${tag}`);
             const assets = await github.paginate(github.rest.repos.listReleaseAssets, {
               owner,
               repo,
