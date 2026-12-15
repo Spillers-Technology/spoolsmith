@@ -91,7 +91,7 @@ Deployment details: [MSI installer](installer/README.md) · [Code signing](docs/
 
 ## Building and contributing
 
-Requires Go 1.24+. The detection core is OS-independent and tested anywhere; changing printers
+Requires Go 1.26+ for x/sys. Use Go 1.27.5 to match the release builds. The detection core is OS-independent and tested anywhere; changing printers
 is Windows-only.
 
 ```sh

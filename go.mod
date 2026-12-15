@@ -1,11 +1,11 @@
 module github.com/spilloid/spoolsmith
 
-go 1.24.0
+go 1.26.0
 
 require (
 	github.com/tailscale/walk v0.0.0-20260702185836-28b80ea70d3b
 	github.com/tailscale/win v0.0.0-20260619195133-2d76c33a64c1
-	golang.org/x/sys v0.37.0
+	golang.org/x/sys v0.51.0
 )
 
 require (
