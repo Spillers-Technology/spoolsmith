@@ -98,7 +98,7 @@ validation on real hardware and hardening, then the future scope at the end.
 
 Not implemented: shared (`\\server\queue`) connections, LPR, IPPS-only printers,
 non-9100 RAW ports, multicast discovery and macOS/Linux. Removing the catalog-driven
-commands is tracked in [#22](https://github.com/spilloid/spoolsmith/issues/22).
+commands is tracked in [#22](https://github.com/Spillers-Technology/spoolsmith/issues/22).
 SpoolSmith fetching drivers itself would need its own source and trust policy; today
 only Windows downloads anything, during IPP setup. None of this blocks the shipped
 RAW 9100, WSD, IPP and USB workflows.

@@ -6,8 +6,8 @@
   <meta name="description" content="Download SpoolSmith as a portable ZIP or MSI, verify its signature, and set up your first printer.">
   <meta property="og:title" content="Install and first run · SpoolSmith">
   <meta property="og:description" content="Download SpoolSmith as a portable ZIP or MSI, verify its signature, and set up your first printer.">
-  <meta property="og:url" content="https://spilloid.github.io/spoolsmith/guide/start.html">
-  <meta property="og:image" content="https://spilloid.github.io/spoolsmith/img/gui-this-pc.png">
+  <meta property="og:url" content="https://spillerstech.us/spoolsmith/guide/start.html">
+  <meta property="og:image" content="https://spillerstech.us/spoolsmith/img/gui-this-pc.png">
   <meta name="theme-color" content="#163d38">
   <title>Install and first run · SpoolSmith docs</title>
   <link rel="icon" href="../favicon.ico" sizes="16x16 32x32 48x48">
@@ -22,10 +22,10 @@
   <!-- Generated page: edit the content below directly. Keep the sidebar in sync across docs/guide/*.html. -->
   <header class="header wrap">
     <a class="brand" href="../" aria-label="SpoolSmith home"><img src="../img/icon-192.png" alt="" width="38" height="38">SpoolSmith<span class="brand-dot">.</span></a>
-    <nav aria-label="Main navigation"><a href="../">Product</a><a href="index.html" aria-current="page">Docs</a><a href="https://github.com/spilloid/spoolsmith/releases/latest">Download</a><a class="nav-github" href="https://github.com/spilloid/spoolsmith">GitHub <span aria-hidden="true">↗</span></a></nav>
+    <nav aria-label="Main navigation"><a href="../">Product</a><a href="index.html" aria-current="page">Docs</a><a href="https://github.com/Spillers-Technology/spoolsmith/releases/latest">Download</a><a class="nav-github" href="https://github.com/Spillers-Technology/spoolsmith">GitHub <span aria-hidden="true">↗</span></a></nav>
   </header>
   <div class="wrap docs-layout">
-    <details class="docs-menu" open><summary>Documentation menu</summary><div><nav aria-label="Documentation"><h2>Get started</h2><ul><li><a href="index.html">Overview</a></li><li><a href="start.html" aria-current="page">Install & first run</a></li></ul><h2>Workflows</h2><ul><li><a href="copy.html">Copy a printer</a></li><li><a href="profiles.html">Set up by address</a></li><li><a href="intune.html">Intune packaging</a></li></ul><h2>Reference</h2><ul><li><a href="desktop.html">Desktop app</a></li><li><a href="cli.html">Command line</a></li><li><a href="status.html">Safety & limits</a></li></ul><a class="menu-download" href="https://github.com/spilloid/spoolsmith/releases/latest">Download for Windows ↗<span>Signed · ZIP or MSI</span></a></nav></div></details>
+    <details class="docs-menu" open><summary>Documentation menu</summary><div><nav aria-label="Documentation"><h2>Get started</h2><ul><li><a href="index.html">Overview</a></li><li><a href="start.html" aria-current="page">Install & first run</a></li></ul><h2>Workflows</h2><ul><li><a href="copy.html">Copy a printer</a></li><li><a href="profiles.html">Set up by address</a></li><li><a href="intune.html">Intune packaging</a></li></ul><h2>Reference</h2><ul><li><a href="desktop.html">Desktop app</a></li><li><a href="cli.html">Command line</a></li><li><a href="status.html">Safety & limits</a></li></ul><a class="menu-download" href="https://github.com/Spillers-Technology/spoolsmith/releases/latest">Download for Windows ↗<span>Signed · ZIP or MSI</span></a></nav></div></details>
     <main id="main" class="doc">
       <p class="eyebrow"><span class="status-dot"></span>Get started</p>
       <h1>Install and first run</h1>
@@ -49,19 +49,19 @@
           <tr><td>Update</td><td>Replace the files</td><td>Install the newer MSI over it</td></tr>
         </tbody>
       </table>
-      <p>Both contain byte-identical, signed executables, and neither adds a service, scheduled task, auto-updater or PATH entry. Download either from the <a href="https://github.com/spilloid/spoolsmith/releases/latest">latest release</a>.</p>
-      <a class="button primary" href="https://github.com/spilloid/spoolsmith/releases/latest">Download for Windows <span aria-hidden="true">↗</span></a>
+      <p>Both contain byte-identical, signed executables, and neither adds a service, scheduled task, auto-updater or PATH entry. Download either from the <a href="https://github.com/Spillers-Technology/spoolsmith/releases/latest">latest release</a>.</p>
+      <a class="button primary" href="https://github.com/Spillers-Technology/spoolsmith/releases/latest">Download for Windows <span aria-hidden="true">↗</span></a>
 
       <h3 id="silent-msi-install">Silent MSI install<a class="heading-anchor" href="#silent-msi-install" aria-label="Link to this section">#</a></h3>
       <div class="code-block"><button class="copy" type="button" aria-label="Copy commands">Copy</button><pre><code>msiexec /i SpoolSmith-vX.Y.Z-x64.msi /qn /norestart /l*v "$env:TEMP\spoolsmith-install.log"
 msiexec /x SpoolSmith-vX.Y.Z-x64.msi /qn /norestart</code></pre></div>
-      <p>Replace <code>X.Y.Z</code> with the version you downloaded. A newer MSI upgrades an older one in place; an older one refuses to install over a newer one (exit code 1603). For deployment tools, detect the product name <strong>SpoolSmith</strong> and its <code>DisplayVersion</code> under <code>HKLM\SOFTWARE\Microsoft\Windows\CurrentVersion\Uninstall</code>. Don't pin the ProductCode: it changes every version. The <a href="https://github.com/spilloid/spoolsmith/blob/main/installer/README.md">installer README</a> has the details.</p>
+      <p>Replace <code>X.Y.Z</code> with the version you downloaded. A newer MSI upgrades an older one in place; an older one refuses to install over a newer one (exit code 1603). For deployment tools, detect the product name <strong>SpoolSmith</strong> and its <code>DisplayVersion</code> under <code>HKLM\SOFTWARE\Microsoft\Windows\CurrentVersion\Uninstall</code>. Don't pin the ProductCode: it changes every version. The <a href="https://github.com/Spillers-Technology/spoolsmith/blob/main/installer/README.md">installer README</a> has the details.</p>
 
       <h2 id="check-what-you-downloaded">Check what you downloaded<a class="heading-anchor" href="#check-what-you-downloaded" aria-label="Link to this section">#</a></h2>
       <p>SpoolSmith runs elevated and writes to the driver store, so confirm it's the real thing first. Windows can do this with nothing installed:</p>
       <div class="code-block"><button class="copy" type="button" aria-label="Copy commands">Copy</button><pre><code>Get-AuthenticodeSignature .\spoolsmith.exe | Format-List Status, SignerCertificate
 (Get-FileHash .\spoolsmith-*-windows-amd64.zip -Algorithm SHA256).Hash.ToLower()</code></pre></div>
-      <p><code>Status</code> must read <code>Valid</code>, and the hash must match the <code>.sha256</code> file published next to the download. <a href="https://github.com/spilloid/spoolsmith/blob/main/docs/code-signing.md">How releases are signed</a>.</p>
+      <p><code>Status</code> must read <code>Valid</code>, and the hash must match the <code>.sha256</code> file published next to the download. <a href="https://github.com/Spillers-Technology/spoolsmith/blob/main/docs/code-signing.md">How releases are signed</a>.</p>
 
       <h2 id="when-you-need-administrator-rights">When you need administrator rights<a class="heading-anchor" href="#when-you-need-administrator-rights" aria-label="Link to this section">#</a></h2>
       <table>
@@ -95,16 +95,16 @@ msiexec /x SpoolSmith-vX.Y.Z-x64.msi /qn /norestart</code></pre></div>
 
       <h2 id="build-from-source">Build from source<a class="heading-anchor" href="#build-from-source" aria-label="Link to this section">#</a></h2>
       <p>Only needed to change SpoolSmith itself. Requires Go 1.24 or later.</p>
-      <div class="code-block"><button class="copy" type="button" aria-label="Copy commands">Copy</button><pre><code>git clone https://github.com/spilloid/spoolsmith.git
+      <div class="code-block"><button class="copy" type="button" aria-label="Copy commands">Copy</button><pre><code>git clone https://github.com/Spillers-Technology/spoolsmith.git
 cd spoolsmith
 go build -o dist/spoolsmith.exe ./cmd/spoolsmith
 go build -ldflags="-H windowsgui" -o dist/spoolsmith-gui.exe ./cmd/spoolsmith-gui</code></pre></div>
 
       <nav class="pager" aria-label="Previous and next page"><a class="prev" href="index.html"><span>← Previous</span><strong>Overview</strong></a><a class="next" href="copy.html"><span>Next →</span><strong>Copy a printer</strong></a></nav>
-      <p class="edit-link">Something wrong or unclear? <a href="https://github.com/spilloid/spoolsmith/issues">Open an issue</a> or <a href="https://github.com/spilloid/spoolsmith/edit/main/docs/guide/start.html">edit this page</a>.</p>
+      <p class="edit-link">Something wrong or unclear? <a href="https://github.com/Spillers-Technology/spoolsmith/issues">Open an issue</a> or <a href="https://github.com/Spillers-Technology/spoolsmith/edit/main/docs/guide/start.html">edit this page</a>.</p>
       <p id="copy-status" class="sr-only" role="status"></p>
     </main>
   </div>
-  <footer class="wrap"><a class="brand" href="../">SpoolSmith<span class="brand-dot">.</span></a><span>By Joseph Spillers</span><div><a href="https://github.com/spilloid/spoolsmith">Source</a><a href="https://github.com/spilloid/spoolsmith/issues">Feedback</a><a href="https://github.com/spilloid/spoolsmith/blob/main/LICENSE">MIT license</a></div></footer>
+  <footer class="wrap"><a class="brand" href="../">SpoolSmith<span class="brand-dot">.</span></a><span>By Joseph Spillers</span><div><a href="https://github.com/Spillers-Technology/spoolsmith">Source</a><a href="https://github.com/Spillers-Technology/spoolsmith/issues">Feedback</a><a href="https://github.com/Spillers-Technology/spoolsmith/blob/main/LICENSE">MIT license</a></div></footer>
 </body>
 </html>

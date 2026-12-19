@@ -65,17 +65,17 @@ fixed by the environment whatever triggered the run. That matters: a published r
 the new tag, while a manual `workflow_dispatch` runs as `main`, so a Branch credential misses
 the first and a Tag credential misses the second (and would need a new entry every release).
 
-This repository has GitHub's **immutable subject claims** on, so the subject embeds numeric
-IDs, not names:
+GitHub’s **immutable subject claims** include the names and numeric IDs of both the owner
+and repository. The release environment uses this subject.
 
 ```
-repo:spilloid@19334728/spoolsmith@1356635288:environment:release
+repo:Spillers-Technology@72566642/spoolsmith@1356635288:environment:release
 ```
 
 That is the safer form, since a renamed, deleted or re-created repository cannot inherit the
 trust, and it is why the script asks GitHub for the prefix
 (`gh api repos/<repo>/actions/oidc/customization/sub`) instead of assuming
-`repo:spilloid/spoolsmith`. A credential written with the name form fails with `AADSTS700213`.
+`repo:Spillers-Technology/spoolsmith`. A credential written with the name form fails with `AADSTS700213`.
 
 ## GitHub configuration
 

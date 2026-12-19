@@ -6,8 +6,8 @@
   <meta name="description" content="How SpoolSmith decides what to change, what it refuses to do, and what has been verified on real hardware.">
   <meta property="og:title" content="Safety model and limits · SpoolSmith">
   <meta property="og:description" content="How SpoolSmith decides what to change, what it refuses to do, and what has been verified on real hardware.">
-  <meta property="og:url" content="https://spilloid.github.io/spoolsmith/guide/status.html">
-  <meta property="og:image" content="https://spilloid.github.io/spoolsmith/img/gui-this-pc.png">
+  <meta property="og:url" content="https://spillerstech.us/spoolsmith/guide/status.html">
+  <meta property="og:image" content="https://spillerstech.us/spoolsmith/img/gui-this-pc.png">
   <meta name="theme-color" content="#163d38">
   <title>Safety model and limits · SpoolSmith docs</title>
   <link rel="icon" href="../favicon.ico" sizes="16x16 32x32 48x48">
@@ -22,10 +22,10 @@
   <!-- Generated page: edit the content below directly. Keep the sidebar in sync across docs/guide/*.html. -->
   <header class="header wrap">
     <a class="brand" href="../" aria-label="SpoolSmith home"><img src="../img/icon-192.png" alt="" width="38" height="38">SpoolSmith<span class="brand-dot">.</span></a>
-    <nav aria-label="Main navigation"><a href="../">Product</a><a href="index.html" aria-current="page">Docs</a><a href="https://github.com/spilloid/spoolsmith/releases/latest">Download</a><a class="nav-github" href="https://github.com/spilloid/spoolsmith">GitHub <span aria-hidden="true">↗</span></a></nav>
+    <nav aria-label="Main navigation"><a href="../">Product</a><a href="index.html" aria-current="page">Docs</a><a href="https://github.com/Spillers-Technology/spoolsmith/releases/latest">Download</a><a class="nav-github" href="https://github.com/Spillers-Technology/spoolsmith">GitHub <span aria-hidden="true">↗</span></a></nav>
   </header>
   <div class="wrap docs-layout">
-    <details class="docs-menu" open><summary>Documentation menu</summary><div><nav aria-label="Documentation"><h2>Get started</h2><ul><li><a href="index.html">Overview</a></li><li><a href="start.html">Install & first run</a></li></ul><h2>Workflows</h2><ul><li><a href="copy.html">Copy a printer</a></li><li><a href="profiles.html">Set up by address</a></li><li><a href="intune.html">Intune packaging</a></li></ul><h2>Reference</h2><ul><li><a href="desktop.html">Desktop app</a></li><li><a href="cli.html">Command line</a></li><li><a href="status.html" aria-current="page">Safety & limits</a></li></ul><a class="menu-download" href="https://github.com/spilloid/spoolsmith/releases/latest">Download for Windows ↗<span>Signed · ZIP or MSI</span></a></nav></div></details>
+    <details class="docs-menu" open><summary>Documentation menu</summary><div><nav aria-label="Documentation"><h2>Get started</h2><ul><li><a href="index.html">Overview</a></li><li><a href="start.html">Install & first run</a></li></ul><h2>Workflows</h2><ul><li><a href="copy.html">Copy a printer</a></li><li><a href="profiles.html">Set up by address</a></li><li><a href="intune.html">Intune packaging</a></li></ul><h2>Reference</h2><ul><li><a href="desktop.html">Desktop app</a></li><li><a href="cli.html">Command line</a></li><li><a href="status.html" aria-current="page">Safety & limits</a></li></ul><a class="menu-download" href="https://github.com/Spillers-Technology/spoolsmith/releases/latest">Download for Windows ↗<span>Signed · ZIP or MSI</span></a></nav></div></details>
     <main id="main" class="doc">
       <p class="eyebrow"><span class="status-dot"></span>Reference</p>
       <h1>Safety model and limits</h1>
@@ -79,7 +79,7 @@
         <li>The Intune endpoint lifecycle as SYSTEM: install, detection, protected state, standard-user denials, revision updates and removal.</li>
         <li>The full desktop suite, including an accessibility audit of every page: 40 of 40 at 125% scaling on v1.5.0, and 39 of 40 at 150% on v1.5.2 (see the Intune export below).</li>
       </ul>
-      <p>The dated <a href="https://github.com/spilloid/spoolsmith/tree/main/docs/validation">validation records</a> hold the evidence for each.</p>
+      <p>The dated <a href="https://github.com/Spillers-Technology/spoolsmith/tree/main/docs/validation">validation records</a> hold the evidence for each.</p>
 
       <h2 id="not-verified-yet">Not verified yet<a class="heading-anchor" href="#not-verified-yet" aria-label="Link to this section">#</a></h2>
       <ul class="checklist">
@@ -93,9 +93,9 @@
         <li>USB driver staging on a clean PC.</li>
         <li>Other brands, Canon included. They're expected to work through their standard Windows driver, but haven't been tested.</li>
         <li>Delivery through a real Intune tenant and Company Portal.</li>
-        <li>The desktop Intune wizard's export at 150% scaling: under automation it never runs (<a href="https://github.com/spilloid/spoolsmith/issues/33">#33</a>), and a manual export at that scale hasn't been tried. Also 100% and 200% scaling, Windows high contrast, and a screen reader.</li>
+        <li>The desktop Intune wizard's export at 150% scaling: under automation it never runs (<a href="https://github.com/Spillers-Technology/spoolsmith/issues/33">#33</a>), and a manual export at that scale hasn't been tried. Also 100% and 200% scaling, Windows high contrast, and a screen reader.</li>
       </ul>
-      <p>These are the next validation priorities in the <a href="https://github.com/spilloid/spoolsmith/blob/main/docs/roadmap.md">roadmap</a>.</p>
+      <p>These are the next validation priorities in the <a href="https://github.com/Spillers-Technology/spoolsmith/blob/main/docs/roadmap.md">roadmap</a>.</p>
 
       <h2 id="known-issues">Known issues<a class="heading-anchor" href="#known-issues" aria-label="Link to this section">#</a></h2>
       <ul>
@@ -117,13 +117,13 @@
         <li><code>internal/inspect</code>: assembles the reviewable result, with the source of every piece of evidence.</li>
         <li><code>internal/install</code>: Windows-only driver, port and queue changes behind a narrow interface, so everything else is tested without Windows.</li>
       </ul>
-      <p>Every change gets an independent adversarial review before it ships. The <a href="https://github.com/spilloid/spoolsmith/blob/main/docs/development/dev-process.md">development log</a> records the defects found and fixed.</p>
+      <p>Every change gets an independent adversarial review before it ships. The <a href="https://github.com/Spillers-Technology/spoolsmith/blob/main/docs/development/dev-process.md">development log</a> records the defects found and fixed.</p>
 
       <nav class="pager" aria-label="Previous and next page"><a class="prev" href="cli.html"><span>← Previous</span><strong>Command line</strong></a></nav>
-      <p class="edit-link">Something wrong or unclear? <a href="https://github.com/spilloid/spoolsmith/issues">Open an issue</a> or <a href="https://github.com/spilloid/spoolsmith/edit/main/docs/guide/status.html">edit this page</a>.</p>
+      <p class="edit-link">Something wrong or unclear? <a href="https://github.com/Spillers-Technology/spoolsmith/issues">Open an issue</a> or <a href="https://github.com/Spillers-Technology/spoolsmith/edit/main/docs/guide/status.html">edit this page</a>.</p>
       <p id="copy-status" class="sr-only" role="status"></p>
     </main>
   </div>
-  <footer class="wrap"><a class="brand" href="../">SpoolSmith<span class="brand-dot">.</span></a><span>By Joseph Spillers</span><div><a href="https://github.com/spilloid/spoolsmith">Source</a><a href="https://github.com/spilloid/spoolsmith/issues">Feedback</a><a href="https://github.com/spilloid/spoolsmith/blob/main/LICENSE">MIT license</a></div></footer>
+  <footer class="wrap"><a class="brand" href="../">SpoolSmith<span class="brand-dot">.</span></a><span>By Joseph Spillers</span><div><a href="https://github.com/Spillers-Technology/spoolsmith">Source</a><a href="https://github.com/Spillers-Technology/spoolsmith/issues">Feedback</a><a href="https://github.com/Spillers-Technology/spoolsmith/blob/main/LICENSE">MIT license</a></div></footer>
 </body>
 </html>
